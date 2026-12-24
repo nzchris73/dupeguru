@@ -7,7 +7,7 @@
 # http://www.gnu.org/licenses/gpl-3.0.html
 
 from PyQt6.QtCore import Qt, QAbstractTableModel
-from PyQt6.QtWidgets import QHeaderView, QTableView
+from PyQt6.QtWidgets import QAbstractItemView, QHeaderView, QTableView
 from PyQt6.QtGui import QFont, QBrush
 
 from hscommon.trans import trget

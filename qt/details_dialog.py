@@ -20,7 +20,7 @@ class DetailsDialog(QDockWidget):
         self.parent = parent
         self.app = app
         self.model = app.model.details_panel
-        self.setAllowedAreas(Qt.AllDockWidgetAreas)
+        self.setAllowedAreas(Qt.DockWidgetArea.AllDockWidgetAreas)
         self._setupUi()
         # To avoid saving uninitialized geometry on appWillSavePrefs, we track whether our dialog
         # has been shown. If it has, we know that our geometry should be saved.
@@ -32,7 +32,9 @@ class DetailsDialog(QDockWidget):
         self.model.view = self
         self.app.willSavePrefs.connect(self.appWillSavePrefs)
         # self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
-        parent.addDockWidget(area if self._wasDocked else Qt.BottomDockWidgetArea, self)
+        parent.addDockWidget(
+            Qt.DockWidgetArea(area) if self._wasDocked else Qt.DockWidgetArea.BottomDockWidgetArea, self
+        )
 
     def _setupUi(self):  # Virtual
         pass
