@@ -25,7 +25,7 @@ class LineEditButton(QToolButton):
         self.setIcon(QIcon(pixmap))
         self.setIconSize(pixmap.size())
         self.setCursor(Qt.CursorShape.ArrowCursor)
-        self.setPopupMode(QToolButton.InstantPopup)
+        self.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
         stylesheet = "QToolButton { border: none; padding: 0px; }"
         self.setStyleSheet(stylesheet)
 
