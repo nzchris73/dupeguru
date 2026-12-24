@@ -22,6 +22,8 @@ To build with a different python version 3.7 vs 3.8 or 32 bit vs 64 bit specify 
     $ py -3.15 -m venv .\env
     $ .\env\Scripts\activate
     $ pip install -r requirements.txt
+    $ .\env\Scripts\python.exe -m pip install --upgrade setuptools
+    $ .\env\Scripts\python.exe build.py
     $ python build.py
     $ python run.py
 
