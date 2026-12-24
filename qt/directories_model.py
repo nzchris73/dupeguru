@@ -74,6 +74,7 @@ class DirectoriesModel(TreeModel):
         self.view.setModel(self)
 
         self.view.selectionModel().selectionChanged[(QItemSelection, QItemSelection)].connect(self.selectionChanged)
+        self.modelReset.connect(self.selectionReset)
 
     def _create_node(self, ref, row):
         return RefNode(self, None, ref, row)
@@ -150,6 +151,9 @@ class DirectoriesModel(TreeModel):
     def selectionChanged(self, selected, deselected):
         new_nodes = [modelIndex.internalPointer().ref for modelIndex in self.view.selectionModel().selectedRows()]
         self.model.selected_nodes = new_nodes
+
+    def selectionReset(self):
+        self.model.selected_nodes = []
 
     # --- Signals
     foldersAdded = pyqtSignal(list)

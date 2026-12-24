@@ -67,6 +67,7 @@ class DirectoriesDialog(QMainWindow):
         self.addFolderButton.clicked.connect(self.actionAddFolder.trigger)
         self.removeFolderButton.clicked.connect(self.removeFolderButtonClicked)
         self.treeView.selectionModel().selectionChanged.connect(self.selectionChanged)
+        self.directoriesModel.modelReset.connect(self._updateRemoveButton)
         self.app.recentResults.itemsChanged.connect(self._updateLoadResultsButton)
         self.recentFolders.itemsChanged.connect(self._updateAddButton)
         self.recentFolders.mustOpenItem.connect(self.app.model.add_directory)
@@ -289,8 +290,9 @@ class DirectoriesDialog(QMainWindow):
         no_native = not self.app.prefs.use_native_dialogs
         title = tr("Select a folder to add to the scanning list")
         file_dialog = QFileDialog(self, title, self.lastAddedFolder)
-        file_dialog.setFileMode(QFileDialog.FileMode.DirectoryOnly)
         file_dialog.setOption(QFileDialog.Option.DontUseNativeDialog, no_native)
+        file_dialog.setFileMode(QFileDialog.FileMode.Directory)
+        file_dialog.setOption(QFileDialog.Option.ShowDirsOnly, True)
         if no_native:
             file_view = file_dialog.findChild(QListView, "listView")
             if file_view:
