@@ -87,7 +87,7 @@ run `tox`.
 
 You can also run automated tests without Tox. Extra requirements for running tests are in
 `requirements-extra.txt`. So, you can do `pip install -r requirements-extra.txt` inside your
-virtualenv and then `py.test core hscommon`
+virtualenv and then `py.test core hscommon qt/tests`
 
 [dupeguru]: https://dupeguru.voltaicideas.net/
 [cross-toolkit]: http://www.hardcoded.net/articles/cross-toolkit-software
