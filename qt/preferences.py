@@ -133,7 +133,7 @@ class PreferencesBase(QObject):
         # and the other 4 are (x, y, w, h).
         m = 1 if widget.isMaximized() else 0
         d = 1 if isinstance(widget, QDockWidget) and not widget.isFloating() else 0
-        area = widget.parent.dockWidgetArea(widget) if d else 0
+        area = widget.parent.dockWidgetArea(widget).value if d else 0
         r = widget.geometry()
         rect_as_list = [r.x(), r.y(), r.width(), r.height()]
         self.set_value(name, [m, d, area] + rect_as_list)
